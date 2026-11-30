@@ -26,6 +26,12 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python tools/set_version.py --check
       - run: python tools/generate_artifact_checksums.py --check
+      - name: Diagnose artifact checksum drift
+        if: failure()
+        run: |
+          cp ARTIFACT_CHECKSUMS.sha256 /tmp/artifact-checksums.before
+          python tools/generate_artifact_checksums.py
+          diff -u /tmp/artifact-checksums.before ARTIFACT_CHECKSUMS.sha256 || true
       - run: python tools/generate_empty_pack.py --check
       - run: python tools/build_m2_fixture.py --check
       - run: python tools/build_m3_model_fixture.py --check
