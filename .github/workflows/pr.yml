@@ -28,6 +28,7 @@ jobs:
       - run: python tools/generate_artifact_checksums.py --check
       - name: Diagnose artifact checksum drift
         if: failure()
+        shell: bash
         run: |
           cp ARTIFACT_CHECKSUMS.sha256 /tmp/artifact-checksums.before
           python tools/generate_artifact_checksums.py
