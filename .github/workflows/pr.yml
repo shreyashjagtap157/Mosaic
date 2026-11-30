@@ -44,9 +44,9 @@ jobs:
       - run: python tools/validate_format_contract.py
       - run: python tools/validate_m3_model.py
       - run: python tools/validate_unicode17.py
-      - run: cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Release -DMOSAIC_BUILD_TRUST=OFF -DCMAKE_DISABLE_FIND_PACKAGE_ICU=ON
-      - run: cmake --build build/cmake --config Release
-      - run: ctest --test-dir build/cmake -C Release --output-on-failure
+      - run: cmake -S native -B build/cmake/native -DCMAKE_BUILD_TYPE=Release -DMOSAIC_BUILD_TRUST=OFF -DCMAKE_DISABLE_FIND_PACKAGE_ICU=ON
+      - run: cmake --build build/cmake/native --config Release
+      - run: ctest --test-dir build/cmake/native -C Release --output-on-failure
       - run: python tools/validate_mosaicd.py --build-dir build/cmake
       - run: python tools/validate_registry_http.py
       - name: Reliability smoke
