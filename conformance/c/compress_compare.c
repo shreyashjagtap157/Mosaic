@@ -130,7 +130,7 @@ static int command_available_template(const char *cmd) {
     DWORD n = SearchPathA(NULL, token, ".exe;.cmd;.bat", (DWORD)sizeof path, path, NULL);
     return n > 0 && n < sizeof path;
 #else
-    char probe[128];
+    char probe[MAX_TEMPLATE];
     snprintf(probe, sizeof probe, "%s", token);
     return access(probe, X_OK) == 0;
 #endif
