@@ -48,7 +48,7 @@ def main() -> int:
     p.add_argument("--build-dir", type=Path, default=ROOT / "build" / "preset-core-release")
     a = p.parse_args()
     native = a.build_dir / "native"
-    libs = sorted(native.glob("libmosaic.so")) + sorted(native.glob("mosaic.dll")) + sorted(native.glob("libmosaic.dylib"))
+    libs = sorted({*native.rglob("libmosaic.so"), *native.rglob("mosaic.dll"), *native.rglob("libmosaic.dylib")})
     if len(libs) != 1:
         raise SystemExit(f"expected exactly one native library in {native}, found {len(libs)}")
     model = ROOT / "fixtures/packs/model-v2.mpack"

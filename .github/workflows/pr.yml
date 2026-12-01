@@ -26,6 +26,13 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python tools/set_version.py --check
       - run: python tools/generate_artifact_checksums.py --check
+      - name: Diagnose artifact checksum drift
+        if: failure()
+        shell: bash
+        run: |
+          cp ARTIFACT_CHECKSUMS.sha256 /tmp/artifact-checksums.before
+          python tools/generate_artifact_checksums.py
+          diff -u /tmp/artifact-checksums.before ARTIFACT_CHECKSUMS.sha256 || true
       - run: python tools/generate_empty_pack.py --check
       - run: python tools/build_m2_fixture.py --check
       - run: python tools/build_m3_model_fixture.py --check
@@ -37,9 +44,9 @@ jobs:
       - run: python tools/validate_format_contract.py
       - run: python tools/validate_m3_model.py
       - run: python tools/validate_unicode17.py
-      - run: cmake -S . -B build/cmake -DCMAKE_BUILD_TYPE=Release -DMOSAIC_BUILD_TRUST=OFF -DCMAKE_DISABLE_FIND_PACKAGE_ICU=ON
-      - run: cmake --build build/cmake --config Release
-      - run: ctest --test-dir build/cmake -C Release --output-on-failure
+      - run: cmake -S native -B build/cmake/native -DCMAKE_BUILD_TYPE=Release -DMOSAIC_BUILD_TRUST=OFF -DCMAKE_DISABLE_FIND_PACKAGE_ICU=ON
+      - run: cmake --build build/cmake/native --config Release
+      - run: ctest --test-dir build/cmake/native -C Release --output-on-failure
       - run: python tools/validate_mosaicd.py --build-dir build/cmake
       - run: python tools/validate_registry_http.py
       - name: Reliability smoke
